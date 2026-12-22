@@ -1,8 +1,12 @@
 #include <stdio.h>
 
+int test_rng(void);
+
 /* Testler moduller yazildikca buraya eklenecek. */
 int main(void)
 {
-    printf("No tests yet.\n");
-    return 0;
+    int failures = test_rng();
+
+    printf("Total failures: %d\n", failures);
+    return failures == 0 ? 0 : 1;
 }
