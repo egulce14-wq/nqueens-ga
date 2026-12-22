@@ -1,0 +1,8 @@
+# Derleme ciktilari
+build/
+*.o
+*.exe
+# Editor dosyalari
+.vscode/
+.idea/
+.DS_Store
