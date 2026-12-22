@@ -4,7 +4,21 @@ CS3005 term project: a genetic algorithm solver and experimental analysis platfo
 
 ## Requirements
 - gcc (C11) and make
-- Optional: valgrind (memory checks, Linux/WSL)
+- Optional: valgrind (memory checks, Linux only)
+
+## Getting started
+### GitHub Codespaces (no installation)
+1. On the repository page, choose **Code > Codespaces > Create codespace on main**.
+2. In the terminal, run `make run`.
+3. For memory checks, install valgrind once: `sudo apt update && sudo apt install -y valgrind`
+
+### Local machine
+With `make`, run `make run`. Without `make`, compile directly:
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/*.c -o nqueens -lm
+./nqueens
+```
 
 ## Commands
 | Command | Description |
@@ -20,4 +34,4 @@ CS3005 term project: a genetic algorithm solver and experimental analysis platfo
 - `src/` – source files (`.c`)
 - `tests/` – tests
 - `results/` – raw experiment results
-- `docs/` – report, test document, contribution table
+- `docs/` – [contributions](docs/contributions.md), [AI-use statement](docs/ai_use.md), [test cases](docs/test_cases.md), report

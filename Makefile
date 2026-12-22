@@ -31,7 +31,7 @@ run: build/nqueens
 test: build/run_tests
 	./build/run_tests
 
-# Bellek kontrolu (Linux/WSL)
+# Bellek kontrolu (Linux / Codespaces)
 memcheck: build/run_tests
 	valgrind --leak-check=full --error-exitcode=1 ./build/run_tests
 
