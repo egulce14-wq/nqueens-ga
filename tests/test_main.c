@@ -3,6 +3,6 @@
 /* Testler moduller yazildikca buraya eklenecek. */
 int main(void)
 {
-    printf("Henuz test yok.\n");
+    printf("No tests yet.\n");
     return 0;
 }

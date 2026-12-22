@@ -1,23 +1,23 @@
 # nqueens-ga
 
-CS3005 dönem projesi: C ile N-Queens problemi için genetik algoritma ve deney platformu.
+CS3005 term project: a genetic algorithm solver and experimental analysis platform for the N-Queens problem, written in C.
 
-## Gereksinimler
-- gcc (C11), make
-- İsteğe bağlı: valgrind (bellek kontrolü, Linux/WSL)
+## Requirements
+- gcc (C11) and make
+- Optional: valgrind (memory checks, Linux/WSL)
 
-## Komutlar
-| Komut | Ne yapar |
+## Commands
+| Command | Description |
 |---|---|
-| `make` | Programı derler |
-| `make run` | Programı çalıştırır |
-| `make test` | Testleri çalıştırır |
-| `make memcheck` | Testleri valgrind ile çalıştırır |
-| `make clean` | Derleme çıktılarını siler |
+| `make` | Build the program |
+| `make run` | Build and run the program |
+| `make test` | Build and run the tests |
+| `make memcheck` | Run the tests under valgrind |
+| `make clean` | Remove build output |
 
-## Klasörler
-- `include/` – başlık dosyaları (`.h`)
-- `src/` – kaynak kod (`.c`)
-- `tests/` – testler
-- `results/` – ham deney sonuçları
-- `docs/` – rapor, test dokümanı, katkı tablosu
+## Project structure
+- `include/` – header files (`.h`)
+- `src/` – source files (`.c`)
+- `tests/` – tests
+- `results/` – raw experiment results
+- `docs/` – report, test document, contribution table
