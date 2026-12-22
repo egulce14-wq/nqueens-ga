@@ -1,6 +1,6 @@
 # Contribution table
 
-- Student A: _name_ (GitHub: _username_)
+- Student A: Yağmur Durmuş (GitHub: `yagmurdurmus`)
 - Student B: Elif Gülce (GitHub: `egulce14-wq`)
 
 Fill in "Evidence" with the pull request, source files and tests when a module is merged.
