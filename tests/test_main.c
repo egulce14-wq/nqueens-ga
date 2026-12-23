@@ -4,6 +4,7 @@ int test_rng(void);
 int test_individual(void);
 int test_population(void);
 int test_fitness(void);
+int test_validator(void);
 
 /* Testler moduller yazildikca buraya eklenecek. */
 int main(void)
@@ -12,6 +13,7 @@ int main(void)
     failures += test_individual();
     failures += test_population();
     failures += test_fitness();
+    failures += test_validator();
 
     printf("Total failures: %d\n", failures);
     return failures == 0 ? 0 : 1;

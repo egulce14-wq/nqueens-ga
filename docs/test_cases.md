@@ -5,10 +5,10 @@ Fill in "Actual" and "Status" only after running the test.
 
 | ID | Module | Type | Input | Expected | Actual | Status |
 |---|---|---|---|---|---|---|
-| T01 | validator | Normal | `[1, 3, 0, 2]`, N = 4 | Valid solution | | Not run |
+| T01 | validator | Normal | `[1, 3, 0, 2]`, N = 4 | Valid solution | Valid (A-VAL-01) | Pass |
 | T02 | fitness | Normal | `[0, 1, 2, 3]`, N = 4 | 6 conflicts | 6 conflicts (A-FIT-02) | Pass |
-| T03 | validator | Invalid | `[1, 1, 0, 2]`, N = 4 | Duplicate row | | Not run |
-| T04 | validator | Invalid | `[1, 4, 0, 2]`, N = 4 | Row out of range | | Not run |
+| T03 | validator | Invalid | `[1, 1, 0, 2]`, N = 4 | Duplicate row | Duplicate row (A-VAL-03) | Pass |
+| T04 | validator | Invalid | `[1, 4, 0, 2]`, N = 4 | Row out of range | Row out of range (A-VAL-04) | Pass |
 | A-RNG-01 | rng | Normal | Same seed 0, 1000 integer and double draws | Sequences match | Matched | Pass |
 | A-RNG-02 | rng | Normal | Bounds 2, 3, 32, INT_MAX; 1000 draws each | All integers in [0, bound) | All in range | Pass |
 | A-RNG-03 | rng | Boundary | Bound 1, 1000 draws | All values 0 | All 0 | Pass |
@@ -37,3 +37,12 @@ Fill in "Actual" and "Status" only after running the test.
 | A-FIT-05 | fitness | Normal | Identity, N=32 | 496 conflicts | 496 | Pass |
 | A-FIT-06 | fitness | Invalid | NULL board or N=0 | NOT_EVALUATED | NOT_EVALUATED | Pass |
 | A-FIT-07 | fitness | Normal | Evaluate identity then valid board | Conflicts 6 then 0; counter 1 then 2 | As expected | Pass |
+| A-VAL-01 | validator | Normal | [1,3,0,2] | Valid solution | Valid | Pass |
+| A-VAL-02 | validator | Normal | [0,4,7,5,2,6,1,3] | Valid solution | Valid | Pass |
+| A-VAL-03 | validator | Invalid | [1,1,0,2] | Duplicate row | Duplicate row | Pass |
+| A-VAL-04 | validator | Invalid | Negative or out-of-range row | ROW_OUT_OF_RANGE | As expected | Pass |
+| A-VAL-05 | validator | Invalid | Identity and reverse N=4 | Diagonal conflict | Both rejected | Pass |
+| A-VAL-06 | validator | Boundary | N=1, board [0] | Valid | Valid | Pass |
+| A-VAL-07 | validator | Invalid | N=0, N=-1 or NULL board | INVALID_SIZE | All rejected | Pass |
+| A-VAL-08 | validator | Boundary | All N=2 and N=3 permutations | Diagonal conflict | All rejected | Pass |
+| A-VAL-09 | validator | Normal | Valid, duplicate and unknown result codes | Expected English messages | Matched | Pass |
