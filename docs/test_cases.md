@@ -29,6 +29,15 @@ Fill in "Actual" and "Status" only after running the test.
 | B-REP-05 | replacement | Normal | Same runs | Current generation unchanged, no shared memory | Unchanged | Pass |
 | B-REP-06 | replacement | Boundary | Crossover and mutation probability 0 | Offspring are copies of the selected parents | All copied | Pass |
 | B-REP-07 | replacement | Invalid | Same source and target, size mismatch, elite count equal to size | Reject each | All rejected | Pass |
+| B-LOG-01 | logger | Normal | Conflicts 3, 1, 6, 1 | Best 1, average 2.75, worst 6 | As expected | Pass |
+| B-LOG-02 | logger | Invalid | Population with an unevaluated member | Reject | Rejected | Pass |
+| B-LOG-03 | logger | Boundary | One generation, largest 64-bit seed | Header and exact CSV row | As expected | Pass |
+| B-LOG-04 | logger | Normal | Successful GA run | Exact CSV row with settings and board | As expected | Pass |
+| B-LOG-05 | logger | Normal | Unsuccessful random-search run | solved = 0, GA-only columns empty | As expected | Pass |
+| B-LOG-06 | logger | Invalid | Run that ended with an error | Missing best values left empty, not 0 | As expected | Pass |
+| B-LOG-07 | logger | Normal | Header and four run rows | Same number of columns | All 19 columns | Pass |
+| B-LOG-08 | logger | Invalid | Label with a comma, empty label | Reject both | Both rejected | Pass |
+| B-LOG-09 | logger | Invalid | Output folder does not exist | Open and write fail safely | As expected | Pass |
 | A-RNG-01 | rng | Normal | Same seed 0, 1000 integer and double draws | Sequences match | Matched | Pass |
 | A-RNG-02 | rng | Normal | Bounds 2, 3, 32, INT_MAX; 1000 draws each | All integers in [0, bound) | All in range | Pass |
 | A-RNG-03 | rng | Boundary | Bound 1, 1000 draws | All values 0 | All 0 | Pass |

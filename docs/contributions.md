@@ -16,7 +16,8 @@ Fill in "Evidence" with the pull request, source files and tests when a module i
 | `crossover` | Student B | Student A | `src/crossover.c`, `tests/test_crossover.c` |
 | `mutation` | Student B | Student A | `src/mutation.c`, `tests/test_mutation.c` |
 | `replacement` | Student B | Student A | `src/replacement.c`, `tests/test_replacement.c` |
-| `logger`, `experiment` | Student B | Student A | |
+| `logger` | Student B | Student A | `src/logger.c`, `tests/test_logger.c` |
+| `experiment` | Student B | Student A | |
 | `ga`, `random_search` | Both | Both | |
 | `ui`, `main` | Both | Both | |
 | Experiments and analysis | Both | Both | |
