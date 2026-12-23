@@ -6,7 +6,7 @@ Fill in "Actual" and "Status" only after running the test.
 | ID | Module | Type | Input | Expected | Actual | Status |
 |---|---|---|---|---|---|---|
 | T01 | validator | Normal | `[1, 3, 0, 2]`, N = 4 | Valid solution | | Not run |
-| T02 | fitness | Normal | `[0, 1, 2, 3]`, N = 4 | 6 conflicts | | Not run |
+| T02 | fitness | Normal | `[0, 1, 2, 3]`, N = 4 | 6 conflicts | 6 conflicts (A-FIT-02) | Pass |
 | T03 | validator | Invalid | `[1, 1, 0, 2]`, N = 4 | Duplicate row | | Not run |
 | T04 | validator | Invalid | `[1, 4, 0, 2]`, N = 4 | Row out of range | | Not run |
 | A-RNG-01 | rng | Normal | Same seed 0, 1000 integer and double draws | Sequences match | Matched | Pass |
@@ -30,3 +30,10 @@ Fill in "Actual" and "Status" only after running the test.
 | A-POP-05 | population | Boundary | Size=1, N=1 | One member with board [0] | As expected | Pass |
 | A-POP-06 | population | Invalid | Zero and negative size or N | Reject all and leave empty population | All rejected | Pass |
 | A-POP-07 | population | Boundary | Free twice | Empty reset population | As expected | Pass |
+| A-FIT-01 | fitness | Normal | [1,3,0,2] | 0 conflicts | 0 | Pass |
+| A-FIT-02 | fitness | Normal | Identity and reverse, N=4 | 6 conflicts each | 6 each | Pass |
+| A-FIT-03 | fitness | Normal | [0,2,3,1] | 1 conflict | 1 | Pass |
+| A-FIT-04 | fitness | Boundary | N=1 | 0 conflicts | 0 | Pass |
+| A-FIT-05 | fitness | Normal | Identity, N=32 | 496 conflicts | 496 | Pass |
+| A-FIT-06 | fitness | Invalid | NULL board or N=0 | NOT_EVALUATED | NOT_EVALUATED | Pass |
+| A-FIT-07 | fitness | Normal | Evaluate identity then valid board | Conflicts 6 then 0; counter 1 then 2 | As expected | Pass |
