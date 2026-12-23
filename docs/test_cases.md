@@ -7,8 +7,8 @@ Fill in "Actual" and "Status" only after running the test.
 |---|---|---|---|---|---|---|
 | T01 | validator | Normal | `[1, 3, 0, 2]`, N = 4 | Valid solution | Valid (A-VAL-01) | Pass |
 | T02 | fitness | Normal | `[0, 1, 2, 3]`, N = 4 | 6 conflicts | 6 conflicts (A-FIT-02) | Pass |
-| T03 | validator | Invalid | `[1, 1, 0, 2]`, N = 4 | Duplicate row | | Not run |
-| T04 | validator | Invalid | `[1, 4, 0, 2]`, N = 4 | Row out of range | | Not run |
+| T03 | validator | Invalid | `[1, 1, 0, 2]`, N = 4 | Duplicate row | Duplicate row (A-VAL-03) | Pass |
+| T04 | validator | Invalid | `[1, 4, 0, 2]`, N = 4 | Row out of range | Row out of range (A-VAL-04) | Pass |
 | B-OX-01 | crossover | Normal | Hand-worked example, N = 8, segment 2..4 | `[1, 6, 2, 3, 4, 0, 7, 5]` | As expected | Pass |
 | B-OX-02 | crossover | Boundary | Segment covers the whole board | Child equals first parent | As expected | Pass |
 | B-OX-03 | crossover | Normal | 200 random pairs for each N = 1..32, probability 1 | All children are permutations | All valid | Pass |
@@ -59,6 +59,19 @@ Fill in "Actual" and "Status" only after running the test.
 | A-POP-05 | population | Boundary | Size=1, N=1 | One member with board [0] | As expected | Pass |
 | A-POP-06 | population | Invalid | Zero and negative size or N | Reject all and leave empty population | All rejected | Pass |
 | A-POP-07 | population | Boundary | Free twice | Empty reset population | As expected | Pass |
+| B-RS-01 | random_search | Normal | N = 4, seeds 1 to 20, budget 2000 | Every run solved and confirmed by the validator | All 20 solved | Pass |
+| B-RS-02 | random_search | Boundary | N = 32, budget 500 | Stops after exactly 500 evaluations, not solved | As expected | Pass |
+| B-RS-03 | random_search | Boundary | N = 2 and N = 3, budget 100 | Budget used up, reported as not solved | As expected | Pass |
+| B-RS-04 | random_search | Boundary | N = 1 | Solved after one evaluation | As expected | Pass |
+| B-RS-05 | random_search | Normal | N = 16, seed 99, run twice | Identical outcome, evaluations and board | Identical | Pass |
+| B-RS-06 | random_search | Normal | Replay the same candidates independently | Stored best equals the smallest conflict count | Equal | Pass |
+| B-RS-07 | random_search | Invalid | N = 0, N = -1, budget 0 | Reject each, no board | All rejected | Pass |
+| B-UI-01 | ui | Normal | `[1, 3, 0, 2]` | Exact 4 x 4 drawing | As expected | Pass |
+| B-UI-02 | ui | Boundary | N = 20 | Coordinate list instead of a drawing | As expected | Pass |
+| B-UI-03 | ui | Normal | Solved run | Outcome, stop reason, conflicts, generations, evaluations, time, seed and board shown | All shown | Pass |
+| B-UI-04 | ui | Normal | GA run | All GA settings shown | All shown | Pass |
+| B-UI-05 | ui | Normal | Unsolved random search | "NOT SOLVED within the given limits", no GA settings | As expected | Pass |
+| B-UI-06 | ui | Invalid | Run that ended with an error | Error shown, conflicts "not available", no board | As expected | Pass |
 | A-FIT-01 | fitness | Normal | [1,3,0,2] | 0 conflicts | 0 | Pass |
 | A-FIT-02 | fitness | Normal | Identity and reverse, N=4 | 6 conflicts each | 6 each | Pass |
 | A-FIT-03 | fitness | Normal | [0,2,3,1] | 1 conflict | 1 | Pass |

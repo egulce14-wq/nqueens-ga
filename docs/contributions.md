@@ -18,7 +18,9 @@ Fill in "Evidence" with the pull request, source files and tests when a module i
 | `replacement` | Student B | Student A | `src/replacement.c`, `tests/test_replacement.c` |
 | `logger` | Student B | Student A | `src/logger.c`, `tests/test_logger.c` |
 | `experiment` | Student B | Student A | |
-| `ga`, `random_search` | Both | Both | |
-| `ui`, `main` | Both | Both | |
+| `random_search` | Student B | Student A | `src/random_search.c`, `tests/test_random_search.c` |
+| `ga` | Both | Both | |
+| `ui` (result display) | Student B | Student A | `src/ui.c`, `tests/test_ui.c` |
+| `ui` (menu), `main` | Both | Both | |
 | Experiments and analysis | Both | Both | |
 | Report and video | Both | Both | |

@@ -4,6 +4,8 @@ int test_crossover(void);
 int test_mutation(void);
 int test_replacement(void);
 int test_logger(void);
+int test_random_search(void);
+int test_ui(void);
 int test_rng(void);
 int test_individual(void);
 int test_population(void);
@@ -18,6 +20,8 @@ int main(void)
     failures += test_mutation();
     failures += test_replacement();
     failures += test_logger();
+    failures += test_random_search();
+    failures += test_ui();
     failures += test_individual();
     failures += test_population();
     failures += test_fitness();
