@@ -2,6 +2,7 @@
 
 int test_crossover(void);
 int test_mutation(void);
+int test_replacement(void);
 int test_rng(void);
 int test_individual(void);
 int test_population(void);
@@ -12,6 +13,7 @@ int main(void)
     int failures = test_rng();
     failures += test_crossover();
     failures += test_mutation();
+    failures += test_replacement();
     failures += test_individual();
     failures += test_population();
 
