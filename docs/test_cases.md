@@ -36,3 +36,10 @@ Fill in "Actual" and "Status" only after running the test.
 | A-IND-06 | individual | Invalid | Duplicate, negative and out-of-range rows | Reject each | All rejected | Pass |
 | A-IND-07 | individual | Invalid | N=0, N=-1, copy mismatched sizes | Reject each | All rejected | Pass |
 | A-IND-08 | individual | Boundary | Free twice | Reset structure, reject freed board | As expected | Pass |
+| A-POP-01 | population | Normal | 25 members, N=16 | Correct size and valid initial boards | As expected | Pass |
+| A-POP-02 | population | Normal | Modify one of 25 boards | Separate allocations and unchanged other board | As expected | Pass |
+| A-POP-03 | population | Normal | Randomize 25 members | Valid permutations, reset conflicts and variation | As expected | Pass |
+| A-POP-04 | population | Normal | Two populations, same seed 77 | Identical boards | Identical | Pass |
+| A-POP-05 | population | Boundary | Size=1, N=1 | One member with board [0] | As expected | Pass |
+| A-POP-06 | population | Invalid | Zero and negative size or N | Reject all and leave empty population | All rejected | Pass |
+| A-POP-07 | population | Boundary | Free twice | Empty reset population | As expected | Pass |
