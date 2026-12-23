@@ -22,6 +22,13 @@ Fill in "Actual" and "Status" only after running the test.
 | B-MUT-05 | mutation | Normal | Same boards, both operators | Conflicts set to NOT_EVALUATED | All reset | Pass |
 | B-MUT-06 | mutation | Normal | Probability 0.10, 10000 offspring | Between 850 and 1150 mutations | Within range | Pass |
 | B-MUT-07 | mutation | Boundary | N = 1, probability 1 | No change | No change | Pass |
+| B-REP-01 | replacement | Invalid | Elite counts 0, 9, 10 and -1 for population size 10 | Accept 0 and 9, reject 10 and -1 | As expected | Pass |
+| B-REP-02 | replacement | Boundary | Even and odd numbers of offspring | Parent count rounded up to even | As expected | Pass |
+| B-REP-03 | replacement | Normal | Population sizes 1..12 with every valid elite count | Best individuals copied unchanged | All kept | Pass |
+| B-REP-04 | replacement | Boundary | Same runs, odd and even sizes | Every slot holds a valid permutation | All valid | Pass |
+| B-REP-05 | replacement | Normal | Same runs | Current generation unchanged, no shared memory | Unchanged | Pass |
+| B-REP-06 | replacement | Boundary | Crossover and mutation probability 0 | Offspring are copies of the selected parents | All copied | Pass |
+| B-REP-07 | replacement | Invalid | Same source and target, size mismatch, elite count equal to size | Reject each | All rejected | Pass |
 | A-RNG-01 | rng | Normal | Same seed 0, 1000 integer and double draws | Sequences match | Matched | Pass |
 | A-RNG-02 | rng | Normal | Bounds 2, 3, 32, INT_MAX; 1000 draws each | All integers in [0, bound) | All in range | Pass |
 | A-RNG-03 | rng | Boundary | Bound 1, 1000 draws | All values 0 | All 0 | Pass |
