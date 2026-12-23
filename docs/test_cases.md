@@ -9,6 +9,19 @@ Fill in "Actual" and "Status" only after running the test.
 | T02 | fitness | Normal | `[0, 1, 2, 3]`, N = 4 | 6 conflicts | | Not run |
 | T03 | validator | Invalid | `[1, 1, 0, 2]`, N = 4 | Duplicate row | | Not run |
 | T04 | validator | Invalid | `[1, 4, 0, 2]`, N = 4 | Row out of range | | Not run |
+| B-OX-01 | crossover | Normal | Hand-worked example, N = 8, segment 2..4 | `[1, 6, 2, 3, 4, 0, 7, 5]` | As expected | Pass |
+| B-OX-02 | crossover | Boundary | Segment covers the whole board | Child equals first parent | As expected | Pass |
+| B-OX-03 | crossover | Normal | 200 random pairs for each N = 1..32, probability 1 | All children are permutations | All valid | Pass |
+| B-OX-04 | crossover | Normal | Same runs as B-OX-03 | Children marked NOT_EVALUATED | All reset | Pass |
+| B-OX-05 | crossover | Boundary | Crossover probability 0 | Children are copies of the parents | All copied | Pass |
+| B-OX-06 | crossover | Normal | Modify children after crossover | Parents unchanged | Unchanged | Pass |
+| B-MUT-01 | mutation | Boundary | Mutation probability 0, both operators, 1000 boards | Board and conflicts unchanged | Unchanged | Pass |
+| B-MUT-02 | mutation | Normal | Swap on 1000 random boards, N = 16 | Exactly two columns change | As expected | Pass |
+| B-MUT-03 | mutation | Normal | Inversion on 1000 random boards, N = 16 | One segment is reversed | As expected | Pass |
+| B-MUT-04 | mutation | Normal | Same boards, both operators | Permutation preserved | All valid | Pass |
+| B-MUT-05 | mutation | Normal | Same boards, both operators | Conflicts set to NOT_EVALUATED | All reset | Pass |
+| B-MUT-06 | mutation | Normal | Probability 0.10, 10000 offspring | Between 850 and 1150 mutations | Within range | Pass |
+| B-MUT-07 | mutation | Boundary | N = 1, probability 1 | No change | No change | Pass |
 | A-RNG-01 | rng | Normal | Same seed 0, 1000 integer and double draws | Sequences match | Matched | Pass |
 | A-RNG-02 | rng | Normal | Bounds 2, 3, 32, INT_MAX; 1000 draws each | All integers in [0, bound) | All in range | Pass |
 | A-RNG-03 | rng | Boundary | Bound 1, 1000 draws | All values 0 | All 0 | Pass |

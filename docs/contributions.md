@@ -13,8 +13,8 @@ Fill in "Evidence" with the pull request, source files and tests when a module i
 | `fitness` | Student A | Student B | |
 | `validator` | Student A | Student B | |
 | `selection` | Student A | Student B | |
-| `crossover` | Student B | Student A | |
-| `mutation` | Student B | Student A | |
+| `crossover` | Student B | Student A | `src/crossover.c`, `tests/test_crossover.c` |
+| `mutation` | Student B | Student A | `src/mutation.c`, `tests/test_mutation.c` |
 | `replacement` | Student B | Student A | |
 | `logger`, `experiment` | Student B | Student A | |
 | `ga`, `random_search` | Both | Both | |
