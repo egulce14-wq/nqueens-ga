@@ -111,3 +111,11 @@ Fill in "Actual" and "Status" only after running the test.
 | A-VAL-07 | validator | Invalid | N=0, N=-1 or NULL board | INVALID_SIZE | All rejected | Pass |
 | A-VAL-08 | validator | Boundary | All N=2 and N=3 permutations | Diagonal conflict | All rejected | Pass |
 | A-VAL-09 | validator | Normal | Valid, duplicate and unknown result codes | Expected English messages | Matched | Pass |
+| A-SEL-01 | selection | Normal | Conflicts 3, 0, 6, 1, 3 | Order 1, 3, 0, 4, 2: best to worst, ties by index | As expected | Pass |
+| A-SEL-02 | selection | Boundary | Tournament size 1, 20000 draws from 5 individuals | Every individual chosen about 4000 times | Within 300 | Pass |
+| A-SEL-03 | selection | Normal | Tournament size 3, 20000 draws | Best chosen about 9760 times, worst about 160 times | Within 300 | Pass |
+| A-SEL-04 | selection | Boundary | Tournament size 200 | Best chosen every time | 20000 of 20000 | Pass |
+| A-SEL-05 | selection | Normal | Rank-based choice, 20000 draws from 5 individuals | Probabilities 5/15, 4/15, 3/15, 2/15, 1/15 from best to worst | Within 300 | Pass |
+| A-SEL-06 | selection | Normal | Same seed twice, 1000 draws with both methods | Identical choices | Identical | Pass |
+| A-SEL-07 | selection | Normal | Population after all draws | Boards and conflicts unchanged | Unchanged | Pass |
+| A-SEL-08 | selection | Boundary | Population of one | Index 0 with every method | As expected | Pass |
