@@ -35,6 +35,10 @@ test: build/run_tests
 experiment: build/nqueens
 	./build/nqueens experiment
 
+# results/ klasorundeki ham sonuclardan ozet tablolar (Python 3 gerekir)
+summary:
+	python3 tools/summarize.py
+
 # Bellek kontrolu (Linux / Codespaces)
 memcheck: build/run_tests
 	valgrind --leak-check=full --error-exitcode=1 ./build/run_tests
@@ -42,4 +46,4 @@ memcheck: build/run_tests
 clean:
 	rm -rf build
 
-.PHONY: all run test experiment memcheck clean
+.PHONY: all run test experiment summary memcheck clean
