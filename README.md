@@ -25,12 +25,21 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/*.c -o nqueens -lm
 | Command | Description |
 |---|---|
 | `make` | Build the program |
-| `make run` | Build and run the program |
+| `make run` | Build the program and open the interactive menu |
 | `make test` | Build and run the tests |
 | `make experiment` | Run the 400 planned runs and write them to `results/` |
 | `make summary` | Calculate the summary tables from the raw results |
 | `make memcheck` | Run the tests under valgrind |
 | `make clean` | Remove build output |
+
+## Interactive menu
+Running `make run` or `./build/nqueens` without arguments opens the menu:
+
+1. Genetic algorithm: enter all GA settings, including selection and mutation operators.
+2. Random search: enter the board size, evaluation budget and random seed.
+3. Exit.
+
+Press Enter at any settings prompt to keep the displayed default (GA configuration A, N = 8, budget 20000, seed 42). Tournament size and elite count defaults adjust to smaller populations. Invalid input is rejected and the same prompt is shown again; an empty menu choice is invalid, while end-of-input exits without starting an incomplete run. Results are displayed using the existing console UI. The next menu choice starts with fresh defaults. Batch experiments remain a separate command-line mode.
 
 ## Batch experiments
 `make experiment` runs the plan in [docs/experiment_plan.md](docs/experiment_plan.md). Other experiments are started with options, for example:
