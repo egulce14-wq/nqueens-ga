@@ -59,6 +59,42 @@ Fill in "Actual" and "Status" only after running the test.
 | A-POP-05 | population | Boundary | Size=1, N=1 | One member with board [0] | As expected | Pass |
 | A-POP-06 | population | Invalid | Zero and negative size or N | Reject all and leave empty population | All rejected | Pass |
 | A-POP-07 | population | Boundary | Free twice | Empty reset population | As expected | Pass |
+| B-RS-01 | random_search | Normal | N = 4, seeds 1 to 20, budget 2000 | Every run solved and confirmed by the validator | All 20 solved | Pass |
+| B-RS-02 | random_search | Boundary | N = 32, budget 500 | Stops after exactly 500 evaluations, not solved | As expected | Pass |
+| B-RS-03 | random_search | Boundary | N = 2 and N = 3, budget 100 | Budget used up, reported as not solved | As expected | Pass |
+| B-RS-04 | random_search | Boundary | N = 1 | Solved after one evaluation | As expected | Pass |
+| B-RS-05 | random_search | Normal | N = 16, seed 99, run twice | Identical outcome, evaluations and board | Identical | Pass |
+| B-RS-06 | random_search | Normal | Replay the same candidates independently | Stored best equals the smallest conflict count | Equal | Pass |
+| B-RS-07 | random_search | Invalid | N = 0, N = -1, budget 0 | Reject each, no board | All rejected | Pass |
+| B-UI-01 | ui | Normal | `[1, 3, 0, 2]` | Exact 4 x 4 drawing | As expected | Pass |
+| B-UI-02 | ui | Boundary | N = 20 | Coordinate list instead of a drawing | As expected | Pass |
+| B-UI-03 | ui | Normal | Solved run | Outcome, stop reason, conflicts, generations, evaluations, time, seed and board shown | All shown | Pass |
+| B-UI-04 | ui | Normal | GA run | All GA settings shown | All shown | Pass |
+| B-UI-05 | ui | Normal | Unsolved random search | "NOT SOLVED within the given limits", no GA settings | As expected | Pass |
+| B-UI-06 | ui | Invalid | Run that ended with an error | Error shown, conflicts "not available", no board | As expected | Pass |
+| B-UI-07 | ui | Boundary | Unsolved run with N = 3 | States that N = 2 and N = 3 have no solution | As expected | Pass |
+| B-GA-01 | ga | Normal | N = 8, both selection methods with both mutation operators, seeds 1 to 5 | Every run solved and confirmed by the validator | All 20 solved | Pass |
+| B-GA-02 | ga | Boundary | N = 32, budget 777, which ends in the middle of a generation | Stops after exactly 777 evaluations, not solved | As expected | Pass |
+| B-GA-03 | ga | Boundary | N = 32, at most 3 generations | Stops after 3 generations, not solved | As expected | Pass |
+| B-GA-04 | ga | Normal | N = 16, seed 99, run twice | Identical outcome, board and generation log | Identical | Pass |
+| B-GA-05 | ga | Normal | Generation log of B-GA-04 | Generations in order, best conflict count never increases, last row matches the result | As expected | Pass |
+| B-GA-06 | ga | Boundary | Crossover and mutation probability 0, 20 generations | Only the 100 starting boards are evaluated | 100 evaluations | Pass |
+| B-GA-07 | ga | Boundary | Population sizes 2, 3 and 7 with every valid elite count | Every run ends with a consistent result | As expected | Pass |
+| B-GA-08 | ga | Boundary | N = 1 | Solved after one evaluation | As expected | Pass |
+| B-GA-09 | ga | Boundary | N = 2 and N = 3 | Reported as not solved | As expected | Pass |
+| B-GA-10 | ga | Invalid | 13 invalid settings, for example N = 0, probability 1.5, elite count 100 of 100 | Reject each with a message | All 13 rejected | Pass |
+| B-GA-11 | ga | Normal | Change only the selection method, then only the mutation operator | The generation log changes | Changed both times | Pass |
+| B-GA-12 | ga | Invalid | Log file that was never opened | Run ends with an error | As expected | Pass |
+| B-EXP-01 | experiment | Normal | N = 4 and 8, methods A, B, C, D and random, 3 seeds | 30 rows in the planned order, equal budgets per board size | As expected | Pass |
+| B-EXP-02 | experiment | Normal | Boards saved in B-EXP-01, solved and unsolved | Recalculated conflicts match the file, solved boards pass the validator, unsolved runs used the whole budget | All 30 match | Pass |
+| B-EXP-03 | experiment | Normal | Run the same experiment twice | Identical files except for the time column | Identical | Pass |
+| B-EXP-04 | experiment | Normal | Generation log of B-EXP-01 | One log per GA run, none for random search | 24 GA runs logged | Pass |
+| B-EXP-05 | experiment | Invalid | Output file already exists | Refuse to start, keep the old results | As expected | Pass |
+| B-EXP-06 | experiment | Normal | Settings of A, B, C and D | B differs only in selection, C and D only in mutation probability | As expected | Pass |
+| B-EXP-07 | experiment | Normal | Default plan | Same sizes, budgets, methods, runs and seeds as `docs/experiment_plan.md` | Same | Pass |
+| B-EXP-08 | experiment | Normal | All options, sizes without budgets, one budget for two sizes | Plan filled in correctly | As expected | Pass |
+| B-EXP-09 | experiment | Invalid | 22 invalid options, for example `4,,8`, `101`, method X, 0 runs | Reject each with a message | All rejected | Pass |
+| B-EXP-10 | experiment | Invalid | Output folder does not exist | Report the error, leave no empty file | As expected | Pass |
 | A-FIT-01 | fitness | Normal | [1,3,0,2] | 0 conflicts | 0 | Pass |
 | A-FIT-02 | fitness | Normal | Identity and reverse, N=4 | 6 conflicts each | 6 each | Pass |
 | A-FIT-03 | fitness | Normal | [0,2,3,1] | 1 conflict | 1 | Pass |

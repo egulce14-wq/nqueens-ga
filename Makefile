@@ -1,5 +1,5 @@
 CC      = gcc
-CFLAGS  = -std=c11 -Wall -Wextra -Wpedantic -g -Iinclude
+CFLAGS  = -std=c11 -Wall -Wextra -Wpedantic -O2 -g -Iinclude
 LDLIBS  = -lm
 
 # main.c haric tum moduller hem programda hem testlerde kullanilir
@@ -31,6 +31,10 @@ run: build/nqueens
 test: build/run_tests
 	./build/run_tests
 
+# docs/experiment_plan.md'deki 400 calistirma, sonuclar results/ klasorune
+experiment: build/nqueens
+	./build/nqueens experiment
+
 # Bellek kontrolu (Linux / Codespaces)
 memcheck: build/run_tests
 	valgrind --leak-check=full --error-exitcode=1 ./build/run_tests
@@ -38,4 +42,4 @@ memcheck: build/run_tests
 clean:
 	rm -rf build
 
-.PHONY: all run test memcheck clean
+.PHONY: all run test experiment memcheck clean
