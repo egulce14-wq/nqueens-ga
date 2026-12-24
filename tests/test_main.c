@@ -7,6 +7,7 @@ int test_logger(void);
 int test_random_search(void);
 int test_ui(void);
 int test_ga(void);
+int test_experiment(void);
 int test_rng(void);
 int test_individual(void);
 int test_population(void);
@@ -24,6 +25,7 @@ int main(void)
     failures += test_random_search();
     failures += test_ui();
     failures += test_ga();
+    failures += test_experiment();
     failures += test_individual();
     failures += test_population();
     failures += test_fitness();

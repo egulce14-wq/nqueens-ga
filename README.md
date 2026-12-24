@@ -26,8 +26,28 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/*.c -o nqueens -lm
 | `make` | Build the program |
 | `make run` | Build and run the program |
 | `make test` | Build and run the tests |
+| `make experiment` | Run the 400 planned runs and write them to `results/` |
 | `make memcheck` | Run the tests under valgrind |
 | `make clean` | Remove build output |
+
+## Batch experiments
+`make experiment` runs the plan in [docs/experiment_plan.md](docs/experiment_plan.md). Other experiments are started with options, for example:
+
+```bash
+./build/nqueens experiment --sizes 8,16 --budgets 20000,200000 --methods ABR --runs 10 --seed 100 --out results/small.csv --no-log
+```
+
+| Option | Meaning | Default |
+|---|---|---|
+| `--sizes` | Board sizes, separated by commas | `4,8,16,32` |
+| `--budgets` | Evaluations per run: one value for all sizes, or one per size | `2000,20000,200000,500000` |
+| `--methods` | A, B, C, D (GA configurations) and R (random search) | `ABCDR` |
+| `--runs` | Runs per method and board size | `20` |
+| `--seed` | First seed; the runs use this seed, +1, +2 and so on | `1` |
+| `--out` | CSV file with one row per run | `results/runs.csv` |
+| `--log`, `--no-log` | CSV file with one row per generation, or none | `results/generations.csv` |
+
+Existing output files are never overwritten.
 
 ## Supported settings
 | Setting | Allowed values |

@@ -85,6 +85,16 @@ Fill in "Actual" and "Status" only after running the test.
 | B-GA-10 | ga | Invalid | 13 invalid settings, for example N = 0, probability 1.5, elite count 100 of 100 | Reject each with a message | All 13 rejected | Pass |
 | B-GA-11 | ga | Normal | Change only the selection method, then only the mutation operator | The generation log changes | Changed both times | Pass |
 | B-GA-12 | ga | Invalid | Log file that was never opened | Run ends with an error | As expected | Pass |
+| B-EXP-01 | experiment | Normal | N = 4 and 8, methods A, B, C, D and random, 3 seeds | 30 rows in the planned order, equal budgets per board size | As expected | Pass |
+| B-EXP-02 | experiment | Normal | Boards saved in B-EXP-01, solved and unsolved | Recalculated conflicts match the file, solved boards pass the validator, unsolved runs used the whole budget | All 30 match | Pass |
+| B-EXP-03 | experiment | Normal | Run the same experiment twice | Identical files except for the time column | Identical | Pass |
+| B-EXP-04 | experiment | Normal | Generation log of B-EXP-01 | One log per GA run, none for random search | 24 GA runs logged | Pass |
+| B-EXP-05 | experiment | Invalid | Output file already exists | Refuse to start, keep the old results | As expected | Pass |
+| B-EXP-06 | experiment | Normal | Settings of A, B, C and D | B differs only in selection, C and D only in mutation probability | As expected | Pass |
+| B-EXP-07 | experiment | Normal | Default plan | Same sizes, budgets, methods, runs and seeds as `docs/experiment_plan.md` | Same | Pass |
+| B-EXP-08 | experiment | Normal | All options, sizes without budgets, one budget for two sizes | Plan filled in correctly | As expected | Pass |
+| B-EXP-09 | experiment | Invalid | 22 invalid options, for example `4,,8`, `101`, method X, 0 runs | Reject each with a message | All rejected | Pass |
+| B-EXP-10 | experiment | Invalid | Output folder does not exist | Report the error, leave no empty file | As expected | Pass |
 | A-FIT-01 | fitness | Normal | [1,3,0,2] | 0 conflicts | 0 | Pass |
 | A-FIT-02 | fitness | Normal | Identity and reverse, N=4 | 6 conflicts each | 6 each | Pass |
 | A-FIT-03 | fitness | Normal | [0,2,3,1] | 1 conflict | 1 | Pass |

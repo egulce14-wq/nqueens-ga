@@ -17,7 +17,7 @@ Fill in "Evidence" with the pull request, source files and tests when a module i
 | `mutation` | Student B | Student A | `src/mutation.c`, `tests/test_mutation.c` |
 | `replacement` | Student B | Student A | `src/replacement.c`, `tests/test_replacement.c` |
 | `logger` | Student B | Student A | `src/logger.c`, `tests/test_logger.c` |
-| `experiment` | Student B | Student A | |
+| `experiment` | Student B | Student A | `src/experiment.c`, `tests/test_experiment.c` |
 | `random_search` | Student B | Student A | `src/random_search.c`, `tests/test_random_search.c` |
 | `ga` | Student B | Student A | `src/ga.c`, `tests/test_ga.c` |
 | `ui` (result display) | Student B | Student A | `src/ui.c`, `tests/test_ui.c` |
