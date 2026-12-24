@@ -19,7 +19,7 @@ Fill in "Evidence" with the pull request, source files and tests when a module i
 | `logger` | Student B | Student A | `src/logger.c`, `tests/test_logger.c` |
 | `experiment` | Student B | Student A | |
 | `random_search` | Student B | Student A | `src/random_search.c`, `tests/test_random_search.c` |
-| `ga` | Both | Both | |
+| `ga` | Student B | Student A | `src/ga.c`, `tests/test_ga.c` |
 | `ui` (result display) | Student B | Student A | `src/ui.c`, `tests/test_ui.c` |
 | `ui` (menu), `main` | Both | Both | |
 | Experiments and analysis | Both | Both | |

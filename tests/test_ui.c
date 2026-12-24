@@ -119,6 +119,14 @@ int test_ui(void)
                       !has("Population size") && !has("Generations"),
                       "B-UI-05: unsolved random search is reported honestly");
 
+    config.n = 3;
+    ok = print_result(false, &config, &result);
+    failures += check(ok && has("NOT SOLVED") &&
+                      has("no solution exists for N = 2 and N = 3") &&
+                      !has("does not prove"),
+                      "B-UI-07: impossible board size is explained");
+    config.n = 4;
+
     RunResult error = {0};
     error.reason = STOP_ERROR;
     error.best.conflicts = NOT_EVALUATED;

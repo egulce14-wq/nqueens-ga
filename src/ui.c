@@ -38,16 +38,19 @@ void ui_print_board(FILE *out, const int *board, int n)
     }
 }
 
-static void print_outcome(FILE *out, const RunResult *result)
+static void print_outcome(FILE *out, int n, const RunResult *result)
 {
     if (result->solved) {
         fprintf(out, "Result:          SOLVED (confirmed by the validator)\n");
     } else if (result->reason == STOP_ERROR) {
         fprintf(out, "Result:          ERROR (the run did not finish correctly)\n");
     } else {
-        /* Basarisiz arama, cozum olmadiginin kaniti degildir */
         fprintf(out, "Result:          NOT SOLVED within the given limits\n");
-        fprintf(out, "                 (this does not prove that no solution exists)\n");
+        /* Basarisiz arama, cozum olmadiginin kaniti degildir */
+        if (n == 2 || n == 3)
+            fprintf(out, "                 (no solution exists for N = 2 and N = 3)\n");
+        else
+            fprintf(out, "                 (this does not prove that no solution exists)\n");
     }
     fprintf(out, "Stop reason:     %s\n", stop_reason_text(result->reason));
 }
@@ -71,7 +74,7 @@ void ui_print_result(FILE *out, const char *method, bool is_ga,
     const Individual *best = &result->best;
 
     fprintf(out, "--- %s ---\n", method);
-    print_outcome(out, result);
+    print_outcome(out, config->n, result);
     if (best->conflicts == NOT_EVALUATED)
         fprintf(out, "Best conflicts:  not available\n");
     else

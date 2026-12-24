@@ -72,6 +72,19 @@ Fill in "Actual" and "Status" only after running the test.
 | B-UI-04 | ui | Normal | GA run | All GA settings shown | All shown | Pass |
 | B-UI-05 | ui | Normal | Unsolved random search | "NOT SOLVED within the given limits", no GA settings | As expected | Pass |
 | B-UI-06 | ui | Invalid | Run that ended with an error | Error shown, conflicts "not available", no board | As expected | Pass |
+| B-UI-07 | ui | Boundary | Unsolved run with N = 3 | States that N = 2 and N = 3 have no solution | As expected | Pass |
+| B-GA-01 | ga | Normal | N = 8, both selection methods with both mutation operators, seeds 1 to 5 | Every run solved and confirmed by the validator | All 20 solved | Pass |
+| B-GA-02 | ga | Boundary | N = 32, budget 777, which ends in the middle of a generation | Stops after exactly 777 evaluations, not solved | As expected | Pass |
+| B-GA-03 | ga | Boundary | N = 32, at most 3 generations | Stops after 3 generations, not solved | As expected | Pass |
+| B-GA-04 | ga | Normal | N = 16, seed 99, run twice | Identical outcome, board and generation log | Identical | Pass |
+| B-GA-05 | ga | Normal | Generation log of B-GA-04 | Generations in order, best conflict count never increases, last row matches the result | As expected | Pass |
+| B-GA-06 | ga | Boundary | Crossover and mutation probability 0, 20 generations | Only the 100 starting boards are evaluated | 100 evaluations | Pass |
+| B-GA-07 | ga | Boundary | Population sizes 2, 3 and 7 with every valid elite count | Every run ends with a consistent result | As expected | Pass |
+| B-GA-08 | ga | Boundary | N = 1 | Solved after one evaluation | As expected | Pass |
+| B-GA-09 | ga | Boundary | N = 2 and N = 3 | Reported as not solved | As expected | Pass |
+| B-GA-10 | ga | Invalid | 13 invalid settings, for example N = 0, probability 1.5, elite count 100 of 100 | Reject each with a message | All 13 rejected | Pass |
+| B-GA-11 | ga | Normal | Change only the selection method, then only the mutation operator | The generation log changes | Changed both times | Pass |
+| B-GA-12 | ga | Invalid | Log file that was never opened | Run ends with an error | As expected | Pass |
 | A-FIT-01 | fitness | Normal | [1,3,0,2] | 0 conflicts | 0 | Pass |
 | A-FIT-02 | fitness | Normal | Identity and reverse, N=4 | 6 conflicts each | 6 each | Pass |
 | A-FIT-03 | fitness | Normal | [0,2,3,1] | 1 conflict | 1 | Pass |

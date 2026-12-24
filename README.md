@@ -29,6 +29,16 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/*.c -o nqueens -lm
 | `make memcheck` | Run the tests under valgrind |
 | `make clean` | Remove build output |
 
+## Supported settings
+| Setting | Allowed values |
+|---|---|
+| Board size N | 1 to 100 (no solution exists for N = 2 and N = 3) |
+| Population size | 2 to 10000 |
+| Elite count | 0 to population size - 1 |
+| Tournament size | 1 to population size |
+| Crossover and mutation probability | 0 to 1 |
+| Maximum generations, evaluation budget | at least 1 |
+
 ## Project structure
 - `include/` – header files (`.h`)
 - `src/` – source files (`.c`)
