@@ -95,6 +95,9 @@ Fill in "Actual" and "Status" only after running the test.
 | B-EXP-08 | experiment | Normal | All options, sizes without budgets, one budget for two sizes | Plan filled in correctly | As expected | Pass |
 | B-EXP-09 | experiment | Invalid | 22 invalid options, for example `4,,8`, `101`, method X, 0 runs | Reject each with a message | All rejected | Pass |
 | B-EXP-10 | experiment | Invalid | Output folder does not exist | Report the error, leave no empty file | As expected | Pass |
+| B-RES-01 | results (manual check) | Normal | The 400 main runs repeated on a second computer | Identical except for the time column | Identical | Pass |
+| B-RES-02 | results (manual check) | Normal | Every row of `results/runs.csv` recalculated with a separate Python check | Valid permutations, same conflict counts, solved only with 0 conflicts, budgets respected | 400 of 400 correct | Pass |
+| B-RES-03 | summary (manual check) | Normal | `summary.csv` and `convergence.csv` recalculated with pandas | Same values | No differences | Pass |
 | A-FIT-01 | fitness | Normal | [1,3,0,2] | 0 conflicts | 0 | Pass |
 | A-FIT-02 | fitness | Normal | Identity and reverse, N=4 | 6 conflicts each | 6 each | Pass |
 | A-FIT-03 | fitness | Normal | [0,2,3,1] | 1 conflict | 1 | Pass |

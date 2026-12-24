@@ -5,6 +5,7 @@ CS3005 term project: a genetic algorithm solver and experimental analysis platfo
 ## Requirements
 - gcc (C11) and make
 - Optional: valgrind (memory checks, Linux only)
+- Optional: Python 3 (summary tables, no extra packages needed)
 
 ## Getting started
 ### GitHub Codespaces (no installation)
@@ -27,6 +28,7 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/*.c -o nqueens -lm
 | `make run` | Build and run the program |
 | `make test` | Build and run the tests |
 | `make experiment` | Run the 400 planned runs and write them to `results/` |
+| `make summary` | Calculate the summary tables from the raw results |
 | `make memcheck` | Run the tests under valgrind |
 | `make clean` | Remove build output |
 
@@ -49,6 +51,19 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/*.c -o nqueens -lm
 
 Existing output files are never overwritten.
 
+## Results
+The `results/` folder holds the main experiment: 5 methods, 4 board sizes and seeds 1 to 20.
+
+| File | Content |
+|---|---|
+| `runs.csv` | Raw results, one row per run |
+| `generations.csv` | Raw progress log, one row per generation |
+| `environment.txt` | Date, commit, compiler and computer used for the runs |
+| `summary.csv` | One row per board size and method, written by `make summary` |
+| `convergence.csv` | Best conflict count at selected generations, written by `make summary` |
+
+To repeat the experiment, choose other file names with `--out` and `--log`. The runs were repeated on a second computer: every column except `elapsed_ms` was identical.
+
 ## Supported settings
 | Setting | Allowed values |
 |---|---|
@@ -63,5 +78,6 @@ Existing output files are never overwritten.
 - `include/` – header files (`.h`)
 - `src/` – source files (`.c`)
 - `tests/` – tests
-- `results/` – raw experiment results
+- `results/` – raw experiment results and summary tables
+- `tools/` – Python script that calculates the summary tables
 - `docs/` – [contributions](docs/contributions.md), [AI-use statement](docs/ai_use.md), [test cases](docs/test_cases.md), report
