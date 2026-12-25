@@ -21,7 +21,7 @@ Fill in "Evidence" with the pull request, source files and tests when a module i
 | `random_search` | Student B | Student A | `src/random_search.c`, `tests/test_random_search.c` |
 | `ga` | Student B | Student A | `src/ga.c`, `tests/test_ga.c` |
 | `ui` (result display) | Student B | Student A | `src/ui.c`, `tests/test_ui.c` |
-| `ui` (menu), `main` | Both | Both | |
+| `menu`, `main` integration | Student A (menu), Student B (batch entry point) | Student B (menu review pending) | `include/menu.h`, `src/menu.c`, `src/main.c`, `tests/test_menu.c` |
 | Experiment plan and the 400 main runs | Student B | Student A | `docs/experiment_plan.md`, `results/` |
 | Analysis of the results | Both | Both | `tools/summarize.py`, `results/summary.csv` |
 | Report and video | Both | Both | |

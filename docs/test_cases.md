@@ -122,3 +122,13 @@ Fill in "Actual" and "Status" only after running the test.
 | A-SEL-06 | selection | Normal | Same seed twice, 1000 draws with both methods | Identical choices | Identical | Pass |
 | A-SEL-07 | selection | Normal | Population after all draws | Boards and conflicts unchanged | Unchanged | Pass |
 | A-SEL-08 | selection | Boundary | Population of one | Index 0 with every method | As expected | Pass |
+| A-MENU-01 | menu | Normal | Choose 3 | Exit without running a solver | As expected | Pass |
+| A-MENU-02 | menu | Normal | Choose GA, press Enter at all 11 prompts | Defaults used and result shown | As expected | Pass |
+| A-MENU-03 | menu | Boundary | N=1, population 2, rank, inversion, largest uint64 seed | Custom values used; dependent defaults adjusted | As expected | Pass |
+| A-MENU-04 | menu | Normal | Random search, N=1, budget 5, seed 0 | Valid solution and no GA settings | As expected | Pass |
+| A-MENU-05 | menu | Invalid | Letters, blank choice, out-of-range values, negative values, integer overflow | Retry until valid; run uses accepted values | As expected | Pass |
+| A-MENU-06 | menu | Invalid | Invalid operator choices, tournament/elite settings, NaN, infinity and malformed probabilities | Retry affected prompt; valid settings used | As expected | Pass |
+| A-MENU-07 | menu | Boundary | Empty input file | Exit normally without any run | As expected | Pass |
+| A-MENU-08 | menu | Boundary | EOF at each GA and random-search settings prompt | Exit without running incomplete configuration | As expected | Pass |
+| A-MENU-09 | menu | Invalid | 400-character line followed by valid inputs | Entire long line discarded; subsequent inputs accepted | As expected | Pass |
+| A-MENU-10 | menu | Normal | Two random searches, then exit without final newline | Unsolved and solved outcomes displayed; exit normally | As expected | Pass |

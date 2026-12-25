@@ -14,6 +14,7 @@ int test_population(void);
 int test_fitness(void);
 int test_validator(void);
 int test_selection(void);
+int test_menu(void);
 
 /* Testler moduller yazildikca buraya eklenecek. */
 int main(void)
@@ -32,6 +33,7 @@ int main(void)
     failures += test_fitness();
     failures += test_validator();
     failures += test_selection();
+    failures += test_menu();
 
     printf("Total failures: %d\n", failures);
     return failures == 0 ? 0 : 1;

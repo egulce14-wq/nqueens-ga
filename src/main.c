@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "experiment.h"
-#include "ga.h"
-#include "ui.h"
+#include "menu.h"
 
 static int run_experiment(int argc, char **argv)
 {
@@ -23,23 +22,14 @@ static int run_experiment(int argc, char **argv)
     return 0;
 }
 
-/* Menu yazilana kadar tek bir ornek calistirma: A ayari, N = 8 */
-static int run_example(void)
-{
-    GAConfig config;
-    RunResult result;
-    experiment_config('A', 8, 20000, 42, &config);
-    bool ok = ga_run(&config, NULL, "A", &result);
-    ui_print_result(stdout, "Genetic algorithm", true, &config, &result);
-    individual_free(&result.best);
-    return ok ? 0 : 1;
-}
-
 int main(int argc, char **argv)
 {
     printf("N-Queens Genetic Algorithm\n\n");
     fflush(stdout);
     if (argc > 1 && strcmp(argv[1], "experiment") == 0)
         return run_experiment(argc - 2, argv + 2);
-    return run_example();
+    if (argc == 1)
+        return menu_run(stdin, stdout);
+    fprintf(stderr, "Usage: %s [experiment [options]]\n", argv[0]);
+    return 1;
 }
