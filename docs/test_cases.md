@@ -1,7 +1,6 @@
 # Test cases
 
-At least 15 cases are required, covering normal, boundary and invalid inputs.
-Fill in "Actual" and "Status" only after running the test.
+The cases cover normal, boundary and invalid inputs. `make test` runs them automatically, except for the three manual checks B-RES-01 to B-RES-03.
 
 | ID | Module | Type | Input | Expected | Actual | Status |
 |---|---|---|---|---|---|---|
