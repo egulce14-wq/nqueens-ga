@@ -2,7 +2,7 @@
 
 CS3005 term project: a genetic algorithm solver and experimental analysis platform for the N-Queens problem, written in C.
 
-- Authors: Elif Gülce and Yağmur Durmuş
+- Authors: Elif Gülce Yılmaz(230201055) and Yağmur Durmuş (230201062)
 - Report: [docs/report.pdf](docs/report.pdf)
 - Demonstration video (14 minutes 33 seconds): [Google Drive](https://drive.google.com/drive/folders/1W65zUlUVzbgmK2XongTTsWPditFAD0fw)
 
