@@ -2,6 +2,10 @@
 
 CS3005 term project: a genetic algorithm solver and experimental analysis platform for the N-Queens problem, written in C.
 
+- Authors: Elif Gülce Yılmaz(230201055) and Yağmur Durmuş (230201062)
+- Report: [docs/report.pdf](docs/report.pdf)
+- Demonstration video (14 minutes 33 seconds): [Google Drive](https://drive.google.com/drive/folders/1W65zUlUVzbgmK2XongTTsWPditFAD0fw)
+
 ## Requirements
 - gcc (C11) and make
 - Optional: valgrind (memory checks, Linux only)
@@ -9,6 +13,8 @@ CS3005 term project: a genetic algorithm solver and experimental analysis platfo
 
 ## Getting started
 ### GitHub Codespaces (no installation)
+We use GitHub Codespaces, an online IDE, because one of us works on Windows and the other on a Mac. It gives both of us the same Linux environment and the same compiler.
+
 1. On the repository page, choose **Code > Codespaces > Create codespace on main**.
 2. In the terminal, run `make run`.
 3. For memory checks, install valgrind once: `sudo apt update && sudo apt install -y valgrind`
@@ -41,6 +47,15 @@ Running `make run` or `./build/nqueens` without arguments opens the menu:
 
 Press Enter at any settings prompt to keep the displayed default (GA configuration A, N = 8, budget 20000, seed 42). Tournament size and elite count defaults adjust to smaller populations. Invalid input is rejected and the same prompt is shown again; an empty menu choice is invalid, while end-of-input exits without starting an incomplete run. Results are displayed using the existing console UI. The next menu choice starts with fresh defaults. Batch experiments remain a separate command-line mode.
 
+## Sample inputs
+The `samples/` folder holds ready answers for the menu. This command, for example, solves N = 8 with the default settings:
+
+```bash
+./build/nqueens < samples/ga_default.txt
+```
+
+[samples/README.md](samples/README.md) lists all files with their expected results.
+
 ## Batch experiments
 `make experiment` runs the plan in [docs/experiment_plan.md](docs/experiment_plan.md). Other experiments are started with options, for example:
 
@@ -71,7 +86,7 @@ The `results/` folder holds the main experiment: 5 methods, 4 board sizes and se
 | `summary.csv` | One row per board size and method, written by `make summary` |
 | `convergence.csv` | Best conflict count at selected generations, written by `make summary` |
 
-To repeat the experiment, choose other file names with `--out` and `--log`. The runs were repeated on a second computer: every column except `elapsed_ms` was identical.
+To repeat the experiment, choose other file names with `--out` and `--log`. The runs were repeated on two other computers: every column except `elapsed_ms` was identical.
 
 ## Supported settings
 | Setting | Allowed values |
@@ -87,6 +102,7 @@ To repeat the experiment, choose other file names with `--out` and `--log`. The 
 - `include/` – header files (`.h`)
 - `src/` – source files (`.c`)
 - `tests/` – tests
+- `samples/` – sample input files with expected results
 - `results/` – raw experiment results and summary tables
 - `tools/` – Python script that calculates the summary tables
-- `docs/` – [contributions](docs/contributions.md), [AI-use statement](docs/ai_use.md), [test cases](docs/test_cases.md), report
+- `docs/` – [contributions](docs/contributions.md), [AI-use statement](docs/ai_use.md), [test cases](docs/test_cases.md), [report](docs/report.pdf)
